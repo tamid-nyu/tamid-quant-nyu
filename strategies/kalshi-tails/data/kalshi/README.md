@@ -5,13 +5,16 @@ public API. A copy of the pulled data; the code still reads from each strategy's
 
 | Market | Series | Contracts | Hourly rows | First day | Last day |
 |---|---|---|---|---|---|
-| BTC | KXBTCD | 19,299 | 266,501 | 2024-07-05 | 2026-11-11 |
-| SPX (S&P 500) | KXINXU | 9,901 | 114,955 | 2025-02-18 | 2026-11-11 |
-| GOLD | KXGOLDD | 3,835 | 58,098 | 2026-03-24 | 2026-11-11 |
-| WTI | KXWTI | 2,900 | 41,673 | 2026-05-18 | 2026-11-10 |
-| NATGAS | KXNATGASD | 3,480 | 52,096 | 2026-04-15 | 2026-11-10 |
+| BTC | KXBTCD | 20,010 | 277,752 | 2024-07-05 | 2026-12-08 |
+| SPX (S&P 500) | KXINXU | 10,411 | 122,870 | 2025-02-18 | 2026-12-08 |
+| GOLD | KXGOLDD | 4,253 | 64,467 | 2026-03-24 | 2026-12-08 |
+| WTI | KXWTI | 3,406 | 48,850 | 2026-05-18 | 2026-12-08 |
+| NATGAS | KXNATGASD | 3,895 | 57,324 | 2026-04-15 | 2026-12-08 |
 
-Nothing after 2026-11-11 is included; the forward test (2026-11-12 to 2027-05-12) is not in this data.
+Rows with expiry on or before 2026-11-11 are unchanged from the original pull. Forward-test days (2026-11-12 to
+2027-05-12) are being added as they settle: this copy covers expiries through 2026-12-08, pulled 2026-12-08/09 with a
+40-day window and appended (only contracts expiring on or after 2026-11-12 were added). Forward results are scored
+once, on or after 2027-05-12; nothing has been evaluated on these days.
 
 ## Files (one folder per market)
 - `hourly.csv`: one row per contract per hour, `ticker, ts (UTC), bid, ask, close, volume, open_interest`, prices in dollars
@@ -20,6 +23,6 @@ Nothing after 2026-11-11 is included; the forward test (2026-11-12 to 2027-05-12
   (`kalshi-multi-tail/multi_pull.py`)
 
 - `BTC/spot_hourly_coinbase.csv`: hourly BTC-USD candles from Coinbase (`time, open, high, low, close`, UTC), 2024-03-17 to
-  2026-11-11, 23,267 rows; used for the volatility model in the BTC digital backtest. Not Kalshi data
+  2026-12-09, 23,921 rows; used for the volatility model in the BTC digital backtest. Not Kalshi data
 
 Not included: per-contract JSON caches (duplicates of these CSVs).
